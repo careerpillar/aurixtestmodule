@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AU Small Finance Bank — Aptitude Test</title>
+  <style>
+    :root {
+      --primary: #5b2c6f;
+      --primary-dark: #431d54;
+      --accent: #e67e22;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91, 44, 111, 0.12);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #d1d5db;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .test-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #f3e8ff;
+      color: var(--primary);
+    }
+
+    .timer {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #faf5ff;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #f3e8ff;
+    }
+
+    .option-item input {
+      margin-top: 3px;
+    }
+
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .palette-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .palette-btn.answered {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .palette-btn.current {
+      border: 2px solid var(--primary);
+    }
+
+    .result-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .review-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .review-item.correct {
+      border-left: 4px solid var(--success);
+    }
+
+    .review-item.wrong {
+      border-left: 4px solid var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>AU Small Finance Bank — Aptitude Test</h1>
+        <p>Career Pillar Assessment Portal</p>
+      </div>
+      <div id="proctorBadge" class="badge hidden">Camera: Checking...</div>
+    </div>
+
+    <!-- Step 1: Candidate Verification -->
+    <div id="authSection" class="card">
+      <h2 style="margin-top: 0;">Candidate Verification</h2>
+      <div id="authAlert" class="alert hidden"></div>
+
+      <div class="form-group">
+        <label for="candidateName">Full Name</label>
+        <input type="text" id="candidateName" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="candidatePhone">Phone Number</label>
+        <input type="tel" id="candidatePhone" placeholder="Enter 10-digit mobile number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="candidateEmail">Email Address</label>
+        <input type="email" id="candidateEmail" placeholder="Enter your email address" required>
+      </div>
+
+      <button id="sendOtpBtn" class="btn btn-primary" onclick="handleSendOtp()">Send OTP</button>
+
+      <div id="otpSection" class="hidden" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+        <div class="form-group">
+          <label for="otpInput">Enter 6-Digit Email OTP</label>
+          <input type="text" id="otpInput" maxlength="6" placeholder="Enter 6-digit OTP">
+        </div>
+        <button id="verifyOtpBtn" class="btn btn-accent" onclick="handleVerifyOtp()">Verify &amp; Start Test</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Test Section -->
+    <div id="testSection" class="card hidden">
+      <div class="test-bar">
+        <div>
+          <span class="badge" id="setBadge">Set 1</span>
+          <span class="badge" id="progressBadge">Question 1 of 1</span>
+          <span class="badge" id="warningBadge">Warnings: 0</span>
+        </div>
+        <div id="timerDisplay" class="timer">60:00</div>
+      </div>
+
+      <div id="testAlert" class="alert alert-warn hidden"></div>
+
+      <div id="questionText" class="question-text"></div>
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div class="nav-actions">
+        <div>
+          <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">Previous</button>
+          <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Next</button>
+        </div>
+        <button id="submitBtn" class="btn btn-accent" onclick="confirmSubmit()">Submit Test</button>
+      </div>
+
+      <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border);">
+        <div style="font-size: 0.85rem; font-weight: 600; color: var(--muted);">Question Palette</div>
+        <div id="questionPalette" class="palette"></div>
+      </div>
+    </div>
+
+    <!-- Step 3: Result Section -->
+    <div id="resultSection" class="card hidden">
+      <h2 style="margin-top: 0;">Assessment Completed</h2>
+      <div id="resultBanner" class="alert"></div>
+
+      <div class="result-summary">
+        <div class="stat-box">
+          <div class="stat-label">Score</div>
+          <div id="resScore" class="stat-value">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Percentage</div>
+          <div id="resPercent" class="stat-value">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Status</div>
+          <div id="resStatus" class="stat-value">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Set</div>
+          <div id="resSet" class="stat-value">-</div>
+        </div>
+      </div>
+
+      <h3>Answer Review</h3>
+      <div id="reviewContainer" style="max-height: 400px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      name: '',
+      phone: '',
+      email: '',
+      token: '',
+      sessionId: '',
+      setNumber: 1,
+      questions: [],
+      answers: {},
+      currentIndex: 0,
+      warnings: 0,
+      micAlerts: 0,
+      cameraStatus: 'UNKNOWN',
+      timerSeconds: 60 * 60,
+      timerHandle: null,
+      submitted: false
+    };
+
+    function showAlert(elementId, message, type) {
+      const el = document.getElementById(elementId);
+      el.textContent = message;
+      el.className = 'alert alert-' + type;
+      el.classList.remove('hidden');
+    }
+
+    function hideAlert(elementId) {
+      document.getElementById(elementId).classList.add('hidden');
+    }
+
+    function handleSendOtp() {
+      hideAlert('authAlert');
+      const name = document.getElementById('candidateName').value.trim();
+      const phone = document.getElementById('candidatePhone').value.trim();
+      const email = document.getElementById('candidateEmail').value.trim();
+
+      if (!name || !/^\d{10}$/.test(phone) || !email) {
+        showAlert('authAlert', 'Please enter a valid name, 10-digit phone number, and email address.', 'error');
+        return;
+      }
+
+      state.name = name;
+      state.phone = phone;
+      state.email = email;
+
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.textContent = 'Resend OTP';
+          if (res && res.status === 'OK') {
+            showAlert('authAlert', res.message || 'OTP sent to your email.', 'success');
+            document.getElementById('otpSection').classList.remove('hidden');
+          } else {
+            showAlert('authAlert', (res && res.message) || 'Failed to send OTP.', 'error');
+          }
+        })
+        .withFailureHandler(function(err) {
+          btn.disabled = false;
+          btn.textContent = 'Send OTP';
+          showAlert('authAlert', err.message || 'Error sending OTP.', 'error');
+        })
+        .sendEmailOtp(email);
+    }
+
+    function handleVerifyOtp() {
+      hideAlert('authAlert');
+      const otp = document.getElementById('otpInput').value.trim();
+      if (!otp) {
+        showAlert('authAlert', 'Please enter the 6-digit OTP.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          if (res && res.status === 'OK') {
+            state.sessionId = res.sessionId;
+            state.token = res.token;
+            loadQuestions();
+          } else {
+            btn.disabled = false;
+            btn.textContent = 'Verify & Start Test';
+            showAlert('authAlert', (res && res.message) || 'Invalid OTP.', 'error');
+          }
+        })
+        .withFailureHandler(function(err) {
+          btn.disabled = false;
+          btn.textContent = 'Verify & Start Test';
+          showAlert('authAlert', err.message || 'Verification failed.', 'error');
+        })
+        .verifyEmailOtp(state.email, otp);
+    }
+
+    function loadQuestions() {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          const btn = document.getElementById('verifyOtpBtn');
+          if (!res || res.status !== 'OK') {
+            btn.disabled = false;
+            btn.textContent = 'Verify & Start Test';
+            showAlert('authAlert', (res && res.message) || 'Unable to load questions.', 'error');
+            return;
+          }
+
+          state.setNumber = res.setNumber;
+          state.questions = res.questions || [];
+
+          if (state.questions.length === 0) {
+            btn.disabled = false;
+            btn.textContent = 'Verify & Start Test';
+            showAlert('authAlert', 'No questions found for this set.', 'error');
+            return;
+          }
+
+          startTest();
+        })
+        .withFailureHandler(function(err) {
+          const btn = document.getElementById('verifyOtpBtn');
+          btn.disabled = false;
+          btn.textContent = 'Verify & Start Test';
+          showAlert('authAlert', err.message || 'Error loading questions.', 'error');
+        })
+        .getQuestionsForCandidate(state.email, state.sessionId);
+    }
+
+    function startTest() {
+      document.getElementById('authSection').classList.add('hidden');
+      document.getElementById('testSection').classList.remove('hidden');
+      document.getElementById('setBadge').textContent = 'Set ' + state.setNumber;
+
+      initProctoring();
+      renderPalette();
+      renderQuestion();
+      startTimer();
+    }
+
+    function initProctoring() {
+      const badge = document.getElementById('proctorBadge');
+      badge.classList.remove('hidden');
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+          .then(function(stream) {
+            state.cameraStatus = 'GRANTED';
+            badge.textContent = 'Camera & Mic: Active';
+            stream.getTracks().forEach(function(t) { t.stop(); });
+          })
+          .catch(function() {
+            state.cameraStatus = 'DENIED';
+            badge.textContent = 'Camera: Not Granted';
+          });
+      } else {
+        state.cameraStatus = 'UNAVAILABLE';
+        badge.textContent = 'Camera: Unavailable';
+      }
+
+      document.addEventListener('visibilitychange', function() {
+        if (document.hidden && !state.submitted && !document.getElementById('testSection').classList.contains('hidden')) {
+          state.warnings++;
+          document.getElementById('warningBadge').textContent = 'Warnings: ' + state.warnings;
+          showAlert('testAlert', 'Tab switching detected. Warning #' + state.warnings + ' recorded.', 'warn');
+        }
+      });
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      state.timerHandle = setInterval(function() {
+        state.timerSeconds--;
+        updateTimerDisplay();
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerHandle);
+          submitAnswers();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      document.getElementById('timerDisplay').textContent =
+        String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      document.getElementById('progressBadge').textContent =
+        'Question ' + (state.currentIndex + 1) + ' of ' + state.questions.length;
+      document.getElementById('questionText').textContent =
+        (state.currentIndex + 1) + '. ' + q.question;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      ['A', 'B', 'C', 'D'].forEach(function(key) {
+        const optionText = q.options[key];
+        if (!optionText) return;
+
+        const label = document.createElement('label');
+        label.className = 'option-item' + (state.answers[state.currentIndex] === key ? ' selected' : '');
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'questionOption';
+        radio.value = key;
+        radio.checked = state.answers[state.currentIndex] === key;
+        radio.onchange = function() {
+          state.answers[state.currentIndex] = key;
+          renderQuestion();
+          renderPalette();
+        };
+
+        const span = document.createElement('span');
+        span.textContent = key + '. ' + optionText;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        container.appendChild(label);
+      });
+
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      document.getElementById('nextBtn').disabled = state.currentIndex === state.questions.length - 1;
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const palette = document.getElementById('questionPalette');
+      palette.innerHTML = '';
+
+      state.questions.forEach(function(_, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = idx + 1;
+        btn.className = 'palette-btn';
+        if (state.answers[idx]) btn.classList.add('answered');
+        if (idx === state.currentIndex) btn.classList.add('current');
+        btn.onclick = function() {
+          state.currentIndex = idx;
+          renderQuestion();
+        };
+        palette.appendChild(btn);
+      });
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function confirmSubmit() {
+      const answeredCount = Object.keys(state.answers).length;
+      const msg = 'You have answered ' + answeredCount + ' of ' + state.questions.length +
+        ' questions. Are you sure you want to submit?';
+      if (confirm(msg)) {
+        submitAnswers();
+      }
+    }
+
+    function submitAnswers() {
+      if (state.submitted) return;
+      state.submitted = true;
+      if (state.timerHandle) clearInterval(state.timerHandle);
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      const payload = {
+        name: state.name,
+        phone: state.phone,
+        email: state.email,
+        setNumber: state.setNumber,
+        answers: state.answers,
+        questions: state.questions,
+        token: state.token,
+        sessionId: state.sessionId,
+        warnings: state.warnings,
+        micAlerts: state.micAlerts,
+        cameraStatus: state.cameraStatus
+      };
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          renderResult(res);
+        })
+        .withFailureHandler(function(err) {
+          state.submitted = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit Test';
+          showAlert('testAlert', err.message || 'Submission failed. Please try again.', 'error');
+        })
+        .submitTest(payload);
+    }
+
+    function renderResult(res) {
+      document.getElementById('testSection').classList.add('hidden');
+      document.getElementById('resultSection').classList.remove('hidden');
+
+      const passed = res.status === 'PASS';
+      showAlert(
+        'resultBanner',
+        passed ? 'Congratulations! You have passed the assessment.' : 'Assessment submitted. You did not meet the 50% passing score.',
+        passed ? 'success' : 'error'
+      );
+
+      document.getElementById('resScore').textContent = res.score + ' / ' + res.total;
+      document.getElementById('resPercent').textContent = res.percentage + '%';
+      document.getElementById('resStatus').textContent = res.status;
+      document.getElementById('resSet').textContent = 'Set ' + res.setNumber;
+
+      const reviewContainer = document.getElementById('reviewContainer');
+      reviewContainer.innerHTML = '';
+
+      (res.review || []).forEach(function(item, idx) {
+        const div = document.createElement('div');
+        div.className = 'review-item ' + (item.isCorrect ? 'correct' : 'wrong');
+
+        const qTitle = document.createElement('div');
+        qTitle.style.fontWeight = '600';
+        qTitle.textContent = (idx + 1) + '. ' + item.question;
+
+        const details = document.createElement('div');
+        details.style.marginTop = '4px';
+        details.textContent = 'Your Answer: ' + item.userAns + ' | Correct Answer: ' + item.correct;
+
+        div.appendChild(qTitle);
+        div.appendChild(details);
+        reviewContainer.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
