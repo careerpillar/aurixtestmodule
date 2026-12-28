@@ -418,6 +418,8 @@
   </div>
 
   <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzQibd0LBe7H9v5Hktj1b9dt27U8gfMwKJfc8hwI6OGnJTgpQBLrvWjajzjKOYJ5jN15w/exec';
+
     const state = {
       name: '',
       phone: '',
@@ -435,6 +437,27 @@
       timerHandle: null,
       submitted: false
     };
+
+    async function callBackend(payload) {
+      if (!WEB_APP_URL || WEB_APP_URL === 'INSERT_WEB_APP_URL_HERE') {
+        throw new Error('Web App URL is not configured.');
+      }
+
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+
+      if (!response.ok) {
+        throw new Error('HTTP error ' + response.status);
+      }
+
+      return response.json();
+    }
 
     function showAlert(elementId, message, type) {
       const el = document.getElementById(elementId);
@@ -466,8 +489,8 @@
       btn.disabled = true;
       btn.textContent = 'Sending...';
 
-      google.script.run
-        .withSuccessHandler(function(res) {
+      callBackend({ action: 'sendOtp', email: email })
+        .then(function(res) {
           btn.disabled = false;
           btn.textContent = 'Resend OTP';
           if (res && res.status === 'OK') {
@@ -477,12 +500,11 @@
             showAlert('authAlert', (res && res.message) || 'Failed to send OTP.', 'error');
           }
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           btn.disabled = false;
           btn.textContent = 'Send OTP';
           showAlert('authAlert', err.message || 'Error sending OTP.', 'error');
-        })
-        .sendEmailOtp(email);
+        });
     }
 
     function handleVerifyOtp() {
@@ -497,8 +519,8 @@
       btn.disabled = true;
       btn.textContent = 'Verifying...';
 
-      google.script.run
-        .withSuccessHandler(function(res) {
+      callBackend({ action: 'verifyOtp', email: state.email, otp: otp })
+        .then(function(res) {
           if (res && res.status === 'OK') {
             state.sessionId = res.sessionId;
             state.token = res.token;
@@ -509,17 +531,16 @@
             showAlert('authAlert', (res && res.message) || 'Invalid OTP.', 'error');
           }
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           btn.disabled = false;
           btn.textContent = 'Verify & Start Test';
           showAlert('authAlert', err.message || 'Verification failed.', 'error');
-        })
-        .verifyEmailOtp(state.email, otp);
+        });
     }
 
     function loadQuestions() {
-      google.script.run
-        .withSuccessHandler(function(res) {
+      callBackend({ action: 'getQuestions', email: state.email, sessionId: state.sessionId })
+        .then(function(res) {
           const btn = document.getElementById('verifyOtpBtn');
           if (!res || res.status !== 'OK') {
             btn.disabled = false;
@@ -540,13 +561,12 @@
 
           startTest();
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           const btn = document.getElementById('verifyOtpBtn');
           btn.disabled = false;
           btn.textContent = 'Verify & Start Test';
           showAlert('authAlert', err.message || 'Error loading questions.', 'error');
-        })
-        .getQuestionsForCandidate(state.email, state.sessionId);
+        });
     }
 
     function startTest() {
@@ -701,6 +721,7 @@
       submitBtn.textContent = 'Submitting...';
 
       const payload = {
+        action: 'submitTest',
         name: state.name,
         phone: state.phone,
         email: state.email,
@@ -714,17 +735,16 @@
         cameraStatus: state.cameraStatus
       };
 
-      google.script.run
-        .withSuccessHandler(function(res) {
+      callBackend(payload)
+        .then(function(res) {
           renderResult(res);
         })
-        .withFailureHandler(function(err) {
+        .catch(function(err) {
           state.submitted = false;
           submitBtn.disabled = false;
           submitBtn.textContent = 'Submit Test';
           showAlert('testAlert', err.message || 'Submission failed. Please try again.', 'error');
-        })
-        .submitTest(payload);
+        });
     }
 
     function renderResult(res) {
